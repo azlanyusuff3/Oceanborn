@@ -7,7 +7,8 @@ function sprite(x,y,w,h,poly,img=art){
 let b=document.createElement('canvas');b.width=w;b.height=h;let a=b.getContext('2d')
 if(poly){a.beginPath();if(poly===1)a.arc(w/2,h/2,w/2,0,7);else for(let i=0;i<poly.length;i+=2)a.lineTo(poly[i]-x,poly[i+1]-y);a.clip()}
 a.drawImage(img,-x,-y);return b}
-let land=new Image,boats=new Image,sea,rough,gun,face,clock=0,last=0,areas=[],cached=load(),scale=.84,variants=[]
+let land=new Image,boats=new Image,sea,rough,gun,face,clock=0,last=0,areas=[],cached=load(),variants=[]
+const scale=.91
 function island(i,x,y,w){g.drawImage(land,i%3*512,Math.floor(i/3)*512,512,512,x-w/2,y-w/2,w,w)}
 function vessel(i,x,y,w,dir=1,paint=0){
 g.save();g.translate(x,y+Math.sin(clock*3+x*.012)*3);g.scale(dir,1)
@@ -22,7 +23,6 @@ for(let j=-1;j<5;j++)for(let i=-1;i<8;i++)g.drawImage(tile,i*162+Math.floor((clo
 for(let i=0;i<120;i++)box(((i*137+clock*21-x)%1000+1000)%1000,((i*79-y)%500+500)%500,8,2,'#ffffff47')}
 function world(){
 let rain=stormy()
-scale+=((p.moving?.74:.91)-scale)*.04
 ocean(rain,p.x*scale,p.y*scale)
 g.save();g.translate(480,240);g.scale(scale,scale);g.translate(-p.x,-p.y)
 for(let a of islands)if(D(a,p)<930){island(a.i,a.x,a.y,304);if((a.y-p.y)*scale>5)label(a.name,a.x,a.y-138,21,gold)}
